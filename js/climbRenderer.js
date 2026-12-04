@@ -10,7 +10,8 @@ function lerpColor(hexA, hexB, t) {
   const r = Math.round(lerp((pa >> 16) & 255, (pb >> 16) & 255, t));
   const g = Math.round(lerp((pa >> 8) & 255, (pb >> 8) & 255, t));
   const b = Math.round(lerp(pa & 255, pb & 255, t));
-  return `rgb(${r},${g},${b})`;
+  const h = (n) => Math.max(0, Math.min(255, n)).toString(16).padStart(2, '0');
+  return `#${h(r)}${h(g)}${h(b)}`;
 }
 
 // Helper: draw crisp pixel rectangle snapped to integer grid
@@ -226,16 +227,16 @@ export class PixelClimbRenderer {
       px(ctx, x, ridgeBase + h, 4, VIEW_H - (ridgeBase + h), ridgeCol);
     }
 
-    // Bamboo Forest Parallax in Khu 2 (150m..310m)
-    if (alt >= 135 && alt <= 325) {
-      const bCol = '#3A7D5C';
-      const bLight = '#52B788';
-      for (let i = 0; i < 16; i++) {
-        const bx = ((i * 38 - engine.camX * 0.3) % (VIEW_W + 40) + VIEW_W + 40) % (VIEW_W + 40) - 20;
+    // Bamboo Forest Parallax in Khu 2 (165m..310m) — soft misty background depth
+    if (alt >= 165 && alt <= 315) {
+      const bCol = 'rgba(58, 125, 92, 0.55)';
+      const bLight = 'rgba(116, 198, 157, 0.55)';
+      for (let i = 0; i < 12; i++) {
+        const bx = ((i * 48 - engine.camX * 0.25) % (VIEW_W + 48) + VIEW_W + 48) % (VIEW_W + 48) - 24;
         px(ctx, bx, 0, 5, VIEW_H, bCol);
         px(ctx, bx + 1, 0, 1, VIEW_H, bLight);
-        for (let ny = 12; ny < VIEW_H; ny += 28) {
-          px(ctx, bx - 1, ny, 7, 2, '#2D5A44');
+        for (let ny = 14; ny < VIEW_H; ny += 30) {
+          px(ctx, bx - 1, ny, 7, 2, 'rgba(45, 90, 68, 0.6)');
         }
       }
     }

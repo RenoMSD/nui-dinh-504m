@@ -11,12 +11,12 @@ import {
 } from './mountainData.js';
 
 const GRAVITY = 560;
-const MOVE_SPEED = 114;
-const JUMP_VEL = -242;
-const BOOST_JUMP_VEL = -322;
-const SPRING_VEL = -342;
-const CLIMB_SPEED = 68;
-const MAX_STAMINA = 3.6;
+const MOVE_SPEED = 118;
+const JUMP_VEL = -256;
+const BOOST_JUMP_VEL = -328;
+const SPRING_VEL = -348;
+const CLIMB_SPEED = 72;
+const MAX_STAMINA = 3.8;
 const PW = 12;
 const PH = 20;
 
@@ -547,7 +547,9 @@ export class ClimbGameEngine {
         else if (Math.abs(p.x - (pl.x + pl.w)) <= 3.5) touchWallSide = -1; // wall on left
       }
 
-      if (inp.climb && touchWallSide !== 0 && p.stamina > 0.05) {
+      // Allow climbing with Shift OR pressing Up while pushing against a climbable cliff!
+      const wantsClimb = inp.climb || (inp.dy < 0 && inp.dx * touchWallSide > 0);
+      if (wantsClimb && touchWallSide !== 0 && p.stamina > 0.05) {
         p.climbing = true;
         p.climbSide = touchWallSide;
         p.crouching = false;
@@ -616,10 +618,13 @@ export class ClimbGameEngine {
         }
       }
 
-      // Move X & resolve solid wall collisions
+      // Move X & resolve ONLY full-solid wall collisions (climbable cliffs & boulders)
+      // Regular ledges are one-way platforms so players NEVER get stuck or bonk heads jumping up!
       p.x += p.vx * clampedDt;
       p.x = clamp(p.x, 8, WORLD_W - PW - 8);
       for (const s of solids) {
+        const isFullSolid = s.type === 'climb' || s.type === 'boulder';
+        if (!isFullSolid) continue;
         if (this._aabb(p.x, p.y, PW, PH, s.x, s.y, s.w, s.h)) {
           if (p.vx > 0) {
             p.x = s.x - PW;
@@ -631,15 +636,17 @@ export class ClimbGameEngine {
         }
       }
 
-      // Move Y & resolve floor/ceiling collisions
+      // Move Y & resolve floor collisions (one-way top landing for ledges, full solid for cliffs/boulders)
       const wasGrounded = p.grounded;
+      const prevBottom = p.y + PH;
       p.grounded = false;
       p.onMoss = false;
       p.y += p.vy * clampedDt;
 
       for (const s of solids) {
+        const isFullSolid = s.type === 'climb' || s.type === 'boulder';
         if (this._aabb(p.x, p.y, PW, PH, s.x, s.y, s.w, s.h)) {
-          if (p.vy >= 0) {
+          if (p.vy >= 0 && (isFullSolid || prevBottom <= s.y + 6)) {
             p.y = s.y - PH;
             p.vy = 0;
             p.grounded = true;
@@ -658,7 +665,7 @@ export class ClimbGameEngine {
             // Track Tutorial completions
             if (s.id === 'tut_step1' || s.id === 'tut_step2') this.tut.jump = true;
             if (s.id === 'tut_coop_ledge') this.tut.coop = true;
-          } else if (p.vy < 0) {
+          } else if (p.vy < 0 && isFullSolid) {
             p.y = s.y + s.h;
             p.vy = 0;
           }
@@ -694,9 +701,9 @@ export class ClimbGameEngine {
         p.grounded &&
         !this.ropeAnim &&
         !other.beingPulled &&
-        other.y - p.y > 18 &&
-        other.y - p.y < 190 &&
-        Math.abs(other.x - p.x) < 190;
+        other.y - p.y > 12 &&
+        other.y - p.y < 230 &&
+        Math.abs(other.x - p.x) < 230;
 
       // Summit Flag check (both players on 504m summit!)
       const bothOnSummit =

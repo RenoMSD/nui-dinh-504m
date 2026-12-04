@@ -83,73 +83,73 @@ export function buildNuiDinhWorld() {
     { id: 'tut_gate_ledge', x: 230, y: 2356, w: 270, h: 24, type: 'ground' },
 
     // =========================================================================
-    // KHU 1: RỪNG XANH & KHE SUỐI NHỎ (40m -> 160m, y: 2356 -> 1810)
+    // KHU 1: RỪNG XANH & KHE SUỐI NHỎ (40m -> 160m, y: 2356 -> 1844)
     // =========================================================================
-    { id: 'z1_1', x: 80,  y: 2318, w: 125, h: 18, type: 'rock' },
-    { id: 'z1_2', x: 165, y: 2278, w: 115, h: 18, type: 'moss' },
+    { id: 'z1_1', x: 55,  y: 2318, w: 120, h: 18, type: 'rock' },
+    { id: 'z1_2', x: 195, y: 2280, w: 105, h: 18, type: 'moss' },
     // Springy branch launch!
-    { id: 'z1_spring1', x: 300, y: 2266, w: 64, h: 14, type: 'spring' },
-    { id: 'z1_3', x: 375, y: 2186, w: 150, h: 20, type: 'ground' },
-    // Seesaw gap (seesaw centered at x=595, y=2174)
-    { id: 'z1_4', x: 680, y: 2144, w: 175, h: 22, type: 'ground' }, // CP 1 (~85m)
-    { id: 'z1_5', x: 790, y: 2104, w: 110, h: 18, type: 'moss' },
-    { id: 'z1_wall1', x: 645, y: 2010, w: 120, h: 92, type: 'climb' },
-    { id: 'z1_6', x: 470, y: 1978, w: 140, h: 18, type: 'rock' },
-    { id: 'z1_7', x: 315, y: 1942, w: 120, h: 18, type: 'moss' },
-    // Co-op high step (64px)
-    { id: 'z1_8', x: 145, y: 1878, w: 150, h: 20, type: 'rock' },
-    { id: 'z1_cp2', x: 255, y: 1840, w: 200, h: 24, type: 'ground' }, // CP 2 (~160m)
+    { id: 'z1_spring1', x: 320, y: 2268, w: 68, h: 14, type: 'spring' },
+    { id: 'z1_3', x: 395, y: 2186, w: 140, h: 20, type: 'ground' },
+    // Seesaw gap (seesaw centered at x=608, y=2178)
+    { id: 'z1_4', x: 685, y: 2144, w: 145, h: 22, type: 'ground' }, // CP 1 (~85m)
+    { id: 'z1_5', x: 842, y: 2106, w: 100, h: 18, type: 'moss' },
+    { id: 'z1_wall1', x: 695, y: 2012, w: 110, h: 90, type: 'climb' },
+    { id: 'z1_6', x: 505, y: 1980, w: 150, h: 18, type: 'rock' },
+    { id: 'z1_7', x: 315, y: 1942, w: 150, h: 18, type: 'moss' },
+    // Co-op high step (60px) — completely open sky above with zero overhang!
+    { id: 'z1_8', x: 115, y: 1882, w: 165, h: 20, type: 'rock' },
+    { id: 'z1_cp2', x: 295, y: 1844, w: 200, h: 24, type: 'ground' }, // CP 2 (~160m)
 
     // =========================================================================
-    // KHU 2: RỪNG TRÚC & RÒNG RỌC DÂY LEO (160m -> 300m, y: 1840 -> 1150)
+    // KHU 2: RỪNG TRÚC & RÒNG RỌC DÂY LEO (160m -> 300m, y: 1844 -> 1150)
     // =========================================================================
-    { id: 'z2_1', x: 485, y: 1802, w: 96,  h: 16, type: 'crumble' },
-    { id: 'z2_2', x: 610, y: 1764, w: 96,  h: 16, type: 'crumble' },
-    { id: 'z2_3', x: 735, y: 1726, w: 155, h: 20, type: 'rock' },
+    { id: 'z2_1', x: 520, y: 1806, w: 100, h: 16, type: 'crumble' },
+    { id: 'z2_2', x: 642, y: 1768, w: 100, h: 16, type: 'crumble' },
+    { id: 'z2_3', x: 765, y: 1728, w: 155, h: 20, type: 'rock' },
     // Pulley elevator area! Left platform (x=565) & Right platform (x=670) counterweight
-    { id: 'z2_pulley_top', x: 400, y: 1575, w: 155, h: 20, type: 'rock' },
-    { id: 'z2_4', x: 240, y: 1540, w: 125, h: 18, type: 'rock' },
-    { id: 'z2_spring2', x: 115, y: 1530, w: 68, h: 14, type: 'spring' },
-    { id: 'z2_5', x: 190, y: 1444, w: 130, h: 18, type: 'crumble' },
-    { id: 'z2_6', x: 355, y: 1408, w: 120, h: 18, type: 'rock' },
+    { id: 'z2_pulley_top', x: 385, y: 1575, w: 155, h: 20, type: 'rock' },
+    { id: 'z2_4', x: 225, y: 1540, w: 130, h: 18, type: 'rock' },
+    { id: 'z2_spring2', x: 105, y: 1530, w: 72, h: 14, type: 'spring' },
+    { id: 'z2_5', x: 195, y: 1446, w: 130, h: 18, type: 'crumble' },
+    { id: 'z2_6', x: 350, y: 1408, w: 120, h: 18, type: 'rock' },
     // CHÒI GỖ NGHỈ CHÂN GIỮA NÚI (260m - Big Rest Checkpoint!)
-    { id: 'z2_hut', x: 505, y: 1370, w: 260, h: 26, type: 'ground', isHut: true },
-    { id: 'z2_7', x: 775, y: 1330, w: 115, h: 18, type: 'rock' },
-    { id: 'z2_wall2', x: 650, y: 1226, w: 110, h: 96, type: 'climb' },
-    { id: 'z2_8', x: 475, y: 1188, w: 145, h: 18, type: 'crumble' },
-    { id: 'z2_cp3', x: 270, y: 1150, w: 180, h: 22, type: 'ground' }, // CP 3 (~300m)
+    { id: 'z2_hut', x: 495, y: 1370, w: 250, h: 26, type: 'ground', isHut: true },
+    { id: 'z2_7', x: 785, y: 1330, w: 125, h: 18, type: 'rock' },
+    { id: 'z2_wall2', x: 645, y: 1226, w: 110, h: 92, type: 'climb' },
+    { id: 'z2_8', x: 470, y: 1188, w: 145, h: 18, type: 'crumble' },
+    { id: 'z2_cp3', x: 215, y: 1150, w: 215, h: 22, type: 'ground' }, // CP 3 (~300m)
 
     // =========================================================================
     // KHU 3: HẺM ĐÁ HANG MAI & VÁCH TIẾP SỨC (300m -> 410m, y: 1150 -> 632)
     // =========================================================================
-    { id: 'z3_1', x: 105, y: 1112, w: 135, h: 18, type: 'rock' },
-    // Tall relay climb wall with mid-rest shelf (use H cheer to refill stamina!)
-    { id: 'z3_wall_a', x: 140, y: 996, w: 72, h: 106, type: 'climb' },
-    { id: 'z3_mid_rest', x: 225, y: 998, w: 110, h: 18, type: 'rock' },
-    { id: 'z3_wall_b', x: 330, y: 882, w: 80, h: 108, type: 'climb' },
+    { id: 'z3_1', x: 45,  y: 1112, w: 110, h: 18, type: 'rock' },
+    // Tall relay climb wall flush at y=1112 — zero overhang pinch!
+    { id: 'z3_wall_a', x: 165, y: 1004, w: 68, h: 108, type: 'climb' },
+    { id: 'z3_mid_rest', x: 248, y: 1004, w: 102, h: 18, type: 'rock' },
+    { id: 'z3_wall_b', x: 365, y: 890, w: 72, h: 114, type: 'climb' },
     // Granit slopes with rolling pebbles!
-    { id: 'z3_2', x: 435, y: 846, w: 185, h: 20, type: 'rock' },
-    { id: 'z3_3', x: 645, y: 808, w: 150, h: 20, type: 'rock' },
-    { id: 'z3_4', x: 770, y: 766, w: 120, h: 18, type: 'crumble' },
-    { id: 'z3_5', x: 615, y: 724, w: 125, h: 18, type: 'rock' },
-    // Co-op high step + pushable rock or spring
-    { id: 'z3_spring3', x: 515, y: 716, w: 64, h: 14, type: 'spring' },
-    { id: 'z3_cp4', x: 290, y: 632, w: 205, h: 24, type: 'ground' }, // CP 4 (~410m)
+    { id: 'z3_2', x: 458, y: 854, w: 175, h: 20, type: 'rock' },
+    { id: 'z3_3', x: 652, y: 814, w: 135, h: 20, type: 'rock' },
+    { id: 'z3_4', x: 805, y: 774, w: 115, h: 18, type: 'crumble' },
+    { id: 'z3_5', x: 635, y: 734, w: 130, h: 18, type: 'rock' },
+    // Spring launch up to CP 4!
+    { id: 'z3_spring3', x: 520, y: 722, w: 72, h: 14, type: 'spring' },
+    { id: 'z3_cp4', x: 280, y: 634, w: 210, h: 24, type: 'ground' }, // CP 4 (~410m)
 
     // =========================================================================
-    // KHU 4: SỐNG LƯNG GIÓ & ĐỈNH LA BÀN 504M (410m -> 504m, y: 632 -> 170)
+    // KHU 4: SỐNG LƯNG GIÓ & ĐỈNH LA BÀN 504M (410m -> 504m, y: 634 -> 198)
     // =========================================================================
-    { id: 'z4_1', x: 130, y: 594, w: 130, h: 18, type: 'rock' },
-    { id: 'z4_2', x: 250, y: 552, w: 115, h: 18, type: 'crumble' },
+    { id: 'z4_1', x: 95,  y: 594, w: 135, h: 18, type: 'rock' },
+    { id: 'z4_2', x: 250, y: 554, w: 120, h: 18, type: 'crumble' },
     { id: 'z4_3', x: 395, y: 514, w: 145, h: 18, type: 'rock' },
-    { id: 'z4_4', x: 565, y: 476, w: 130, h: 18, type: 'rock' },
+    { id: 'z4_4', x: 565, y: 476, w: 135, h: 18, type: 'rock' },
     // Co-op boost step in golden sunset wind!
-    { id: 'z4_5', x: 715, y: 414, w: 155, h: 20, type: 'rock' },
-    { id: 'z4_wall3', x: 580, y: 312, w: 105, h: 98, type: 'climb' },
-    { id: 'z4_6', x: 420, y: 278, w: 130, h: 18, type: 'rock' },
-    { id: 'z4_7', x: 280, y: 238, w: 115, h: 18, type: 'rock' },
+    { id: 'z4_5', x: 725, y: 416, w: 165, h: 20, type: 'rock' },
+    { id: 'z4_wall3', x: 585, y: 316, w: 105, h: 98, type: 'climb' },
+    { id: 'z4_6', x: 420, y: 280, w: 135, h: 18, type: 'rock' },
+    { id: 'z4_7', x: 245, y: 240, w: 130, h: 18, type: 'rock' },
     // ĐỈNH NÚI DINH 504M!
-    { id: 'summit', x: 350, y: SUMMIT_Y, w: 270, h: 32, type: 'summit' },
+    { id: 'summit', x: 400, y: SUMMIT_Y, w: 265, h: 32, type: 'summit' },
   ];
 
   // Pushable boulders (requires BOTH players holding E nearby!)
@@ -184,11 +184,11 @@ export function buildNuiDinhWorld() {
   // Checkpoints (frequent safe flags so nobody ragequits!)
   const checkpoints = [
     { id: 'cp0', x: 270, y: 2356, label: '40m · Cổng Rừng', reached: false },
-    { id: 'cp1', x: 760, y: 2144, label: '85m · Khe Suối', reached: false },
-    { id: 'cp2', x: 355, y: 1840, label: '160m · Rừng Trúc', reached: false },
-    { id: 'cp3', x: 635, y: 1370, label: '260m · Chòi Nghỉ', reached: false, isHut: true },
-    { id: 'cp4', x: 360, y: 1150, label: '300m · Hang Mai', reached: false },
-    { id: 'cp5', x: 390, y: 632,  label: '410m · Sống Lưng Gió', reached: false },
+    { id: 'cp1', x: 755, y: 2144, label: '85m · Khe Suối', reached: false },
+    { id: 'cp2', x: 395, y: 1844, label: '160m · Rừng Trúc', reached: false },
+    { id: 'cp3', x: 620, y: 1370, label: '260m · Chòi Nghỉ', reached: false, isHut: true },
+    { id: 'cp4', x: 345, y: 1150, label: '300m · Hang Mai', reached: false },
+    { id: 'cp5', x: 385, y: 634,  label: '410m · Sống Lưng Gió', reached: false },
   ];
 
   // 3 Trail Keepsakes along the way
@@ -218,6 +218,6 @@ export function buildNuiDinhWorld() {
     signs,
     spawn1: { x: 115, y: 2556 },
     spawn2: { x: 152, y: 2556 },
-    summitFlag: { x: 485, y: SUMMIT_Y },
+    summitFlag: { x: 525, y: SUMMIT_Y },
   };
 }
